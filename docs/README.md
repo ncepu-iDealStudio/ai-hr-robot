@@ -23,12 +23,13 @@ docs/
 │   ├── 纯邮件模式教程.md        # 无 IM 公司的完整闭环
 │   └── 常见问题.md              # 按现象排查
 ├── ops/
+│   ├── 交给IT的部署说明.md       # 一页生产部署交接
 │   ├── deployment.md            # Linux / Docker / TLS / 上线
 │   ├── PostgreSQL运维.md        # 建库、迁移、连接、常见错误
 │   ├── 备份与恢复.md            # 数据库 / 配置 / 文件 / 演练
 │   ├── 故障排查.md              # 按链路定位
 │   ├── Resend邮件链路.md        # Webhook、验签、附件
-│   └── 钉钉机器人创建清单.md
+│   └── 钉钉机器人创建清单.md      # 已下线，仅保留源文件
 ├── API.md                       # 接口、鉴权、示例
 ├── assets/
 │   ├── screenshots/             # 真实配置台截图
@@ -47,7 +48,7 @@ docs/
 | **公司负责人** | `product/产品介绍.md` → `product/使用场景.md` → `product/产品边界与安全.md` |
 | **HR** | `guide/快速开始_非技术版.md` → `guide/HR日常使用手册.md` |
 | **部门主管** | `guide/部门主管使用手册.md` |
-| **IT 管理员** | `ops/deployment.md` → `guide/IT管理员配置手册.md` → `ops/PostgreSQL运维.md` |
+| **IT 管理员** | `ops/交给IT的部署说明.md` → `guide/IT管理员配置手册.md` → `ops/PostgreSQL运维.md` |
 | **没有飞书 / 钉钉** | `guide/纯邮件模式教程.md` |
 | **开发者 / 运维** | `API.md` → `ops/故障排查.md` → `ops/备份与恢复.md` |
 | **遇到问题** | `guide/常见问题.md` → `ops/故障排查.md` |

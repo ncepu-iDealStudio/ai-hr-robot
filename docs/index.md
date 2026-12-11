@@ -18,7 +18,7 @@ hide:
     <div class="hr-actions">
       <a class="hr-btn hr-btn--primary" href="product/">了解产品</a>
       <a class="hr-btn" href="guide/quick-start/">5 分钟快速开始</a>
-      <a class="hr-btn hr-btn--ghost" href="ops/deployment/">部署系统</a>
+      <a class="hr-btn hr-btn--ghost" href="ops/it-handoff/">部署系统</a>
       <button class="hr-btn hr-btn--ghost" type="button" data-hr-search>搜索文档</button>
     </div>
     <div class="hr-meta">
@@ -249,7 +249,7 @@ hide:
       <span class="hr-role-tag">我要正式上线</span>
       <h3>Linux / Docker 部署</h3>
       <p>数据库、TLS、邮箱、Resend、健康检查、备份与回滚。</p>
-      <a href="ops/deployment/">部署手册 →</a>
+      <a href="ops/it-handoff/">交给 IT 的部署说明 →</a>
     </div>
   </div>
 </section>

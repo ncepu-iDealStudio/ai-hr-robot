@@ -34,7 +34,7 @@
 ## 2. 安装顺序
 
 <div class="hr-steps">
-  <div class="hr-step"><div><b>部署服务</b><span>按 [部署手册](../ops/deployment.md) 安装依赖、建库、迁移、启动。</span></div></div>
+  <div class="hr-step"><div><b>部署服务</b><span>按 [交给 IT 的部署说明](../ops/交给IT的部署说明.md) 安装依赖、建库、迁移、启动。</span></div></div>
   <div class="hr-step"><div><b>设置管理员口令</b><span>在 `.env` 设置 `ADMIN_PASSWORD` 与 `API_TOKEN`，重启服务。</span></div></div>
   <div class="hr-step"><div><b>登录配置台</b><span>打开 `/admin`，用管理员口令登录。</span></div></div>
   <div class="hr-step"><div><b>按安装向导逐项配置</b><span>先公司，再渠道与邮箱，再部门、岗位、模型。</span></div></div>

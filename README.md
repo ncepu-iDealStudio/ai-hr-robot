@@ -15,7 +15,7 @@
 | **公司负责人 / 第一次接触** | [产品介绍](docs/product/产品介绍.md) → [使用场景](docs/product/使用场景.md) → [边界与安全](docs/product/产品边界与安全.md) |
 | **HR** | [快速开始（非技术版）](docs/guide/快速开始_非技术版.md) → [HR 日常使用手册](docs/guide/HR日常使用手册.md) |
 | **部门主管** | [部门主管使用手册](docs/guide/部门主管使用手册.md) |
-| **公司 IT / 要装系统** | [部署手册](docs/ops/deployment.md) → [IT 管理员配置手册](docs/guide/IT管理员配置手册.md) |
+| **公司 IT / 要装系统** | [交给 IT 的部署说明](docs/ops/交给IT的部署说明.md) → [IT 管理员配置手册](docs/guide/IT管理员配置手册.md) |
 | **没有飞书 / 钉钉** | [纯邮件模式教程](docs/guide/纯邮件模式教程.md) |
 | **开发 / 运维 / 评审** | 本文 → [API 文档](docs/API.md) → [故障排查](docs/ops/故障排查.md) |
 | **遇到问题** | [常见问题](docs/guide/常见问题.md) |
@@ -128,7 +128,7 @@ python scripts/ingest_sample.py --direct
 
 ## 4. 正式部署
 
-完整步骤见 [部署手册](docs/ops/deployment.md)，最小路径：
+完整步骤见 [交给 IT 的部署说明](docs/ops/交给IT的部署说明.md)，最小路径：
 
 ```bash
 git clone https://gitee.com/ncepu-bj/hr-ai-robot.git /opt/hr-ai-robot
