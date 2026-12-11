@@ -37,7 +37,8 @@ PAGES: tuple[tuple[str, str, str], ...] = (
     ("docs/guide/快速开始_非技术版.md", "guide/quick-start.md", "快速开始"),
     ("docs/guide/HR日常使用手册.md", "guide/hr-daily.md", "HR 日常使用"),
     ("docs/guide/部门主管使用手册.md", "guide/supervisor.md", "部门主管"),
-    ("docs/guide/纯邮件模式教程.md", "guide/email-only.md", "纯邮件模式"),
+    ("docs/guide/纯邮件模式教程.md", "guide/email-only.md", "纯邮件链路"),
+    ("docs/guide/飞书链路_完整配置.md", "guide/feishu-setup.md", "飞书链路"),
     ("docs/guide/常见问题.md", "guide/faq.md", "常见问题"),
     ("docs/guide/IT管理员配置手册.md", "guide/it-admin.md", "IT 管理员手册"),
     ("docs/ops/deployment.md", "ops/deployment.md", "部署手册"),
@@ -51,7 +52,7 @@ PAGES: tuple[tuple[str, str, str], ...] = (
 
 NAV_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("产品", ("product/index.md", "product/features.md", "product/flow.md", "product/scenarios.md", "product/boundaries.md")),
-    ("使用教程", ("guide/quick-start.md", "guide/hr-daily.md", "guide/supervisor.md", "guide/email-only.md", "guide/faq.md")),
+    ("使用教程", ("guide/quick-start.md", "guide/hr-daily.md", "guide/supervisor.md", "guide/email-only.md", "guide/feishu-setup.md", "guide/faq.md")),
     ("管理员", ("guide/it-admin.md",)),
     ("部署与运维", ("ops/deployment.md", "ops/postgresql.md", "ops/backup-restore.md", "ops/troubleshooting.md", "ops/resend.md", "ops/dingtalk.md")),
     ("开发与接口", ("api.md",)),

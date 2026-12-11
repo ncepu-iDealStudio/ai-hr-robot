@@ -360,6 +360,37 @@ body {
   cursor: zoom-in;
 }
 
+/* 截图占位：图还没补的时候也要让读者知道「这里该看到什么」。
+   补图后把这段 HTML 换成 <figure class="hr-figure"><img …></figure> 即可。 */
+.hr-shot {
+  margin: 1.4rem 0 1.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--hr-blue);
+  border-left: 3px solid var(--hr-blue);
+  border-radius: 8px;
+  background: var(--hr-blue-soft);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--hr-muted-2);
+}
+
+.hr-shot b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--hr-blue);
+}
+
+.hr-shot span {
+  display: block;
+}
+
+.hr-shot code {
+  font-size: 0.68rem;
+}
+
 .hr-lightbox {
   position: fixed;
   inset: 0;
@@ -1237,4 +1268,34 @@ body:has(.hr-home) .md-content__inner > h1:first-child {
 [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__link--active,
 [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__link--active:hover {
   background: #1a2c47;
+}
+
+/* 链路流程图：不用 Markdown 代码块（会带一个没用的复制按钮），
+   改用 HTML <pre> + 这层容器。 */
+.hr-flow {
+  margin: 1.4rem 0 1.8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--hr-line);
+  border-radius: 10px;
+  background: var(--hr-card);
+  overflow-x: auto;
+}
+
+.md-typeset .hr-flow pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--hr-mono);
+  font-size: 0.7rem;
+  line-height: 2;
+  color: var(--hr-ink);
+  white-space: pre;
+  overflow: visible;
+}
+
+.md-typeset .hr-flow pre code {
+  font-size: 0.7rem;
+  background: none;
+  color: inherit;
+  padding: 0;
 }
