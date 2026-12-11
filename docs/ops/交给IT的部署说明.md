@@ -11,7 +11,7 @@
 | 数据库 | PostgreSQL 16；默认同机容器，也可接公司远程库 |
 | 网络 | 域名与 HTTPS；8000 仅监听回环，由 Nginx/Caddy 反向代理 |
 | 邮箱 | 专用招聘邮箱及 SMTP/IMAP 授权码，或已验证域名的 Resend 账号 |
-| 业务资料 | 公司、HR、部门主管、岗位；飞书/钉钉管理员按需配合 |
+| 业务资料 | 公司、HR、主管、岗位；飞书/钉钉管理员按需配合 |
 | 模型 | 可选；没有 Key 也能走确定性规则，不阻塞部署 |
 
 先决定 `IM_CHANNEL=feishu / dingtalk / email` 之一；首次建议用 `email` + `MAIL_MODE=mock` 验收服务，再接真实通道。
@@ -71,7 +71,7 @@ services:
 
 ## 5. 初始化与验收
 
-1. 打开 `https://hr.example.com/admin`，按[IT 管理员配置手册](../guide/IT管理员配置手册.md)依次配置公司、邮箱、渠道、部门、岗位、模型。
+1. 打开 `https://hr.example.com/admin`，按[IT 视角清单](../guide/IT管理员配置手册.md)依次配置公司、邮箱、渠道、部门、岗位、模型。
 2. 清空岗位规则里的 `always_pass_names`；正式收发改为 `live`，切换 `IM_CHANNEL` 后重启应用。
 3. 执行健康检查：`curl -fsS https://hr.example.com/livez`、`curl -fsS https://hr.example.com/health`；后者应显示数据库正常。
 4. 在系统体检页消除阻断项，再按所选链路教程跑通：收简历 → 主管反馈 → HR 确认 → 候选人回执。

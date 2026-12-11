@@ -17,7 +17,7 @@ hide:
     </p>
     <div class="hr-actions">
       <a class="hr-btn hr-btn--primary" href="product/">了解产品</a>
-      <a class="hr-btn" href="guide/quick-start/">5 分钟快速开始</a>
+      <a class="hr-btn" href="guide/quick-start/">从零开始配置</a>
       <a class="hr-btn hr-btn--ghost" href="ops/it-handoff/">部署系统</a>
       <button class="hr-btn hr-btn--ghost" type="button" data-hr-search>搜索文档</button>
     </div>
@@ -79,7 +79,7 @@ hide:
       <a href="guide/hr-daily/">看 HR 日常手册 →</a>
     </div>
     <div class="hr-card hr-role hr-role--supervisor">
-      <span class="hr-role-tag">部门主管</span>
+      <span class="hr-role-tag">主管</span>
       <h3>只说一句话</h3>
       <p>收到简历包后，回名单、时间或淘汰结论即可。</p>
       <a href="guide/supervisor/">看主管手册 →</a>
@@ -88,7 +88,7 @@ hide:
       <span class="hr-role-tag">IT 管理员</span>
       <h3>装好、配好、能恢复</h3>
       <p>部署、邮箱、飞书 / 钉钉、部门、岗位、模型与备份。</p>
-      <a href="guide/it-admin/">看 IT 配置手册 →</a>
+      <a href="guide/it-admin/">看 IT 视角清单 →</a>
     </div>
   </div>
 </section>
@@ -145,7 +145,7 @@ hide:
     <thead><tr><th>维度</th><th>传统 ATS</th><th>AI-HR</th></tr></thead>
     <tbody>
       <tr><td>核心目标</td><td>管理完整招聘生命周期</td><td>自动化简历筛选与面试邀约</td></tr>
-      <tr><td>主要用户</td><td>HR、面试官、招聘经理</td><td>HR、部门主管、候选人（只收邮件）</td></tr>
+      <tr><td>主要用户</td><td>HR、面试官、招聘经理</td><td>HR、主管、候选人（只收邮件）</td></tr>
       <tr><td>候选人界面</td><td>候选人门户、状态跟踪、人才库</td><td>不提供候选人门户；候选人只收邮件</td></tr>
       <tr><td>管理界面</td><td>候选人列表、详情、看板、流程</td><td>部署与配置台，不是业务管理后台</td></tr>
       <tr><td>与现有系统</td><td>通常是招聘主系统</td><td>可与邮箱、飞书、钉钉共存；不要求替换 ATS</td></tr>
