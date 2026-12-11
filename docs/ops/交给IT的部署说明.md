@@ -63,7 +63,23 @@ services:
 
 ## 4. 配置 HTTPS 与业务通道
 
-- 将 `https://hr.example.com` 代理到 `http://127.0.0.1:8000`，转发 `Host`、`X-Forwarded-For`、`X-Forwarded-Proto`。
+Nginx 最小配置如下；证书路径按实际域名替换：
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name hr.example.com;
+  ssl_certificate     /etc/letsencrypt/live/hr.example.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/hr.example.com/privkey.pem;
+  location / {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
 - 若用 Resend 入站，配置 `RESEND_API_KEY`、`RESEND_WEBHOOK_SECRET`、`RESEND_FROM`，订阅 `email.received` 到 `https://hr.example.com/api/v1/webhooks/resend`，并设 `INBOUND_POLL_SECONDS=0`。
 - 若用公司邮箱，正式启用时设 `MAIL_MODE=live`，配置 SMTP/IMAP、授权码与 `MAIL_ALLOWED_DOMAINS`；建议先归档旧邮件，避免首次收信处理历史邮件。
 - 飞书按[飞书链路教程](../guide/飞书链路_完整配置.md)建应用、开权限、发布并常驻长连接；钉钉按[钉钉链路教程](../guide/钉钉链路_完整配置.md)使用企业内部应用与 Stream。
@@ -89,5 +105,6 @@ tar -czf /backup/var_$(date +%F).tar.gz -C /opt/hr-ai-robot var
 ```
 
 数据库与 `var/`（简历原件、压缩包、配置备份）都要备份，至少每日一次并实际演练恢复；详见[备份与恢复](备份与恢复.md)。
-交接时提供后台网址、管理员口令的安全交付方式、所选链路、数据库拓扑、备份位置和负责人；不要把 Secret 写进交接文档。
-异常按[故障排查](故障排查.md)定位；数据库细节见[PostgreSQL 运维](PostgreSQL运维.md)，完整参数与 systemd 示例见[部署手册](deployment.md)。
+回滚先切回上一 tag/commit 并重建；已执行迁移时先确认 `downgrade` 真实可逆，不可逆则恢复升级前备份，不要只改版本号。
+交接时提供配置台网址、管理员口令的安全交付方式、所选链路、数据库拓扑、备份位置和负责人；不要把 Secret 写进交接文档。
+异常按[故障排查](故障排查.md)定位；建库、连接串与数据库日常维护见[PostgreSQL 运维](PostgreSQL运维.md)。

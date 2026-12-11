@@ -151,7 +151,7 @@ ruff check .
 | `docs/guide/纯邮件模式教程.md` | 无 IM 公司的完整闭环 |
 | `docs/guide/常见问题.md` | 按现象排查 |
 | `docs/ops/交给IT的部署说明.md` | 给 IT 的一页生产部署交接说明 |
-| `docs/ops/deployment.md` | Linux / Docker、TLS、上线 |
+| `docs/archive/deployment.md` | 旧部署手册（已归档，不发布） |
 | `docs/ops/PostgreSQL运维.md` | 建库、迁移、连接、常见错误 |
 | `docs/ops/备份与恢复.md` | 数据库 / 配置 / 文件 / 演练 |
 | `docs/ops/故障排查.md` | 按链路定位 |
