@@ -47,6 +47,7 @@ from sqlalchemy.engine import make_url
 # 而且测试输出本来就由 pytest 捕获。需要看日志时单独设 LOG_TO_FILE=1。
 os.environ.setdefault("LOG_TO_FILE", "0")
 
+
 from client.mailbox import InboundEmail, parse_email_bytes
 from config.settings import BASE_DIR, Settings
 from core.db import (

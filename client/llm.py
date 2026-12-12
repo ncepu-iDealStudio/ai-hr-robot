@@ -27,7 +27,7 @@ from typing import Any
 from config.settings import Settings
 from core.exceptions import ExternalServiceError, LLMUnavailable
 from core.logging import get_logger
-from core.pii import redact_pii_with_stats
+from core.pii import contains_pii, redact_pii_with_stats
 
 # litellm 冷启动会去 GitHub 拉价格表（国内必超时），且默认把调用日志打到 stdout。
 # 这两行必须在 import litellm 之前生效。
@@ -162,6 +162,24 @@ class LLMClient:
         if stats:
             logger.info("llm.request_redacted", extra={"redactions": stats})
         return cleaned
+
+    def _redact_system(self, system: str) -> str:
+        """对 system 提示词做防御性脱敏。
+
+        正常情况下 system 是固定模板，不含 PII。但「靠调用方约定」是隐式契约——
+        一旦某次重构把简历文本拼进 system，PII 就绕过了 user 侧的脱敏。
+        这里做硬保险：检测到 PII 就记 error 并自动脱敏，不阻断业务（脱敏后的
+        system 仍可用），但 error 级日志会在监控里显眼，迫使开发者修调用方。
+        """
+        if not system or not self.settings.pii_redaction_enabled:
+            return system
+        if not contains_pii(system):
+            return system
+        logger.error(
+            "llm.system_contains_pii",
+            extra={"note": "system 提示词含 PII，已自动脱敏；请修调用方，不要把简历文本拼进 system"},
+        )
+        return self._redact_for_model(system)
 
     # ------------------------------------------------------------------ 调用
     async def _complete_raw(
@@ -332,6 +350,7 @@ class LLMClient:
             raise LLMUnavailable("未配置任何 LLM 供应商（LLM_PROVIDERS / LLM_MODEL 均为空）")
 
         user = self._redact_for_model(user)
+        system = self._redact_system(system)
         last_error: Exception | None = None
         for provider in providers:
             # 同一家最多试两次：第一次返回的 JSON 不合法时加倍 max_tokens 再来一次。
@@ -404,10 +423,24 @@ class LLMClient:
         mime: str = "image/png",
         max_tokens: int = 1200,
     ) -> str:
-        """让多模态模型读一张图（招聘需求截图）。未配置 ``LLM_VISION_MODEL`` 时直接抛。"""
+        """让多模态模型读一张图（招聘需求截图）。未配置 ``LLM_VISION_MODEL`` 时直接抛。
+
+        安全提示：图片是二进制，正则脱敏无法作用于 OCR 前的像素。若该图实为
+        简历截图（而非招聘需求），其中的手机号/身份证/住址会以像素形式直发外部
+        多模态模型——这是 G-06 的固有盲区。``LLM_MODE=local`` 时数据不出机器，
+        安全；否则记一条 warning，提示应改用本地多模态模型或仅传文本简历。
+        """
         model = (self.settings.llm_vision_model or "").strip()
         if not model:
             raise LLMUnavailable("未配置 LLM_VISION_MODEL，图片识别不可用")
+        if not self.settings.llm_local:
+            logger.warning(
+                "llm.vision_external_no_redaction",
+                extra={
+                    "note": "图片直发外部多模态模型，PII 无法正则脱敏；"
+                    "若为简历截图请改用 LLM_MODE=local 或仅传文本"
+                },
+            )
         import base64
 
         encoded = base64.b64encode(image_bytes).decode("ascii")
@@ -460,6 +493,7 @@ class LLMClient:
             raise LLMUnavailable("未配置任何 LLM 供应商（LLM_PROVIDERS / LLM_MODEL 均为空）")
 
         user = self._redact_for_model(user)
+        system = self._redact_system(system)
         last_error: Exception | None = None
         for provider in providers:
             try:

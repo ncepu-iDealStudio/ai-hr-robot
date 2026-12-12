@@ -36,25 +36,27 @@ PAGES: tuple[tuple[str, str, str], ...] = (
     ("docs/product/产品边界与安全.md", "product/boundaries.md", "边界与安全"),
     ("docs/guide/快速开始_非技术版.md", "guide/quick-start.md", "快速开始"),
     ("docs/guide/HR日常使用手册.md", "guide/hr-daily.md", "HR 日常使用"),
-    ("docs/guide/部门主管使用手册.md", "guide/supervisor.md", "主管"),
+    ("docs/guide/部门主管使用手册.md", "guide/supervisor.md", "部门主管"),
     ("docs/guide/纯邮件模式教程.md", "guide/email-only.md", "纯邮件链路"),
     ("docs/guide/飞书链路_完整配置.md", "guide/feishu-setup.md", "飞书链路"),
     ("docs/guide/钉钉链路_完整配置.md", "guide/dingtalk-setup.md", "钉钉链路"),
     ("docs/guide/常见问题.md", "guide/faq.md", "常见问题"),
-    ("docs/guide/IT管理员配置手册.md", "guide/it-admin.md", "IT 视角清单"),
-    ("docs/ops/交给IT的部署说明.md", "ops/it-handoff.md", "交给 IT 的部署说明"),
+    ("docs/guide/IT管理员配置手册.md", "guide/it-admin.md", "IT 管理员手册"),
+    ("docs/ops/deployment.md", "ops/deployment.md", "部署手册"),
     ("docs/ops/PostgreSQL运维.md", "ops/postgresql.md", "PostgreSQL 运维"),
     ("docs/ops/备份与恢复.md", "ops/backup-restore.md", "备份与恢复"),
     ("docs/ops/故障排查.md", "ops/troubleshooting.md", "故障排查"),
     ("docs/ops/Resend邮件链路.md", "ops/resend.md", "Resend 邮件链路"),
+    ("docs/ops/钉钉机器人创建清单.md", "ops/dingtalk.md", "钉钉后台清单（打印版）"),
     ("docs/API.md", "api.md", "API 文档"),
 )
 
 NAV_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("了解产品", ("product/index.md", "product/features.md", "product/flow.md", "product/scenarios.md", "product/boundaries.md")),
-    ("配置教程", ("guide/quick-start.md", "guide/feishu-setup.md", "guide/dingtalk-setup.md", "guide/email-only.md")),
-    ("日常使用", ("guide/hr-daily.md", "guide/supervisor.md", "guide/faq.md")),
-    ("IT 与运维", ("ops/it-handoff.md", "guide/it-admin.md", "ops/postgresql.md", "ops/backup-restore.md", "ops/troubleshooting.md", "ops/resend.md", "api.md")),
+    ("产品", ("product/index.md", "product/features.md", "product/flow.md", "product/scenarios.md", "product/boundaries.md")),
+    ("使用教程", ("guide/quick-start.md", "guide/hr-daily.md", "guide/supervisor.md", "guide/feishu-setup.md", "guide/dingtalk-setup.md", "guide/email-only.md", "guide/faq.md")),
+    ("管理员", ("guide/it-admin.md",)),
+    ("部署与运维", ("ops/deployment.md", "ops/postgresql.md", "ops/backup-restore.md", "ops/troubleshooting.md", "ops/resend.md", "ops/dingtalk.md")),
+    ("开发与接口", ("api.md",)),
 )
 
 #: 站点地址不写死：GitHub Actions 里用 GITHUB_REPOSITORY 推断；本地构建留空。

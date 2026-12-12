@@ -53,6 +53,8 @@ class Field:
     restart: bool = False
     #: 密钥字段：预演与错误文案里只说「已更新」，不回显值
     secret: bool = False
+    #: enum 取值说明：报错时附在合法值后面，帮用户区分易混项（如 mock 与 off）
+    choice_note: str = ""
 
     @property
     def attr(self) -> str:
@@ -171,7 +173,10 @@ IM_FIELDS: tuple[Field, ...] = (
 )
 
 EMAIL_FIELDS: tuple[Field, ...] = (
-    Field("MAIL_MODE", "邮件模式", "enum", ("live", "mock", "off")),
+    Field(
+        "MAIL_MODE", "邮件模式", "enum", ("live", "mock", "off"),
+        choice_note="mock=演练只写本地不真发，off=完全不处理邮件",
+    ),
     Field("MAIL_PROVIDER", "出站通道", "enum", ("smtp", "resend")),
     Field("MAIL_INBOUND_PROVIDER", "入站通道", "enum", ("imap", "resend")),
     Field("HR_MAILBOX", "HR 邮箱"),
@@ -232,12 +237,15 @@ def current_text(item: Field, settings: Any) -> str:
 
 def coerce(item: Field, raw: object) -> str:
     """把提交值转成要写进 ``.env`` 的字符串；不合法抛 :class:`FieldError`。"""
-    text = str(raw or "").strip()
+    text = str(raw or "").replace("\u3000", " ").strip()
     if item.kind == "bool":
         return "true" if _as_bool(text) else "false"
     if item.kind == "enum":
         if text not in item.choices:
-            raise FieldError(f"{item.label} 只能是 {' / '.join(item.choices)}")
+            note = f"（{item.choice_note}）" if item.choice_note else ""
+            raise FieldError(
+                f"{item.label} 只能是 {' / '.join(item.choices)}{note}，收到「{text}」"
+            )
         return text
     if item.kind in ("int", "float"):
         if not text:
@@ -266,6 +274,53 @@ def validate_reason(raw: str) -> str:
     if len(reason) > REASON_MAX:
         raise FieldError(f"改动原因太长了（最多 {REASON_MAX} 字）")
     return reason
+
+
+def _email_combination_errors(values: Mapping[str, str]) -> list[str]:
+    """MAIL_MODE=live 时校验所选通道的关键依赖，拦住「存得进、发不出」的矛盾组合。
+
+    mock（本地演练、不真发）与 off（完全不处理）不校验依赖：这两档下残留的
+    通道配置无害，切档时若因历史配置被卡反而是坏体验。更细的体检（缺 webhook、
+    端口等）仍由 ``config_doctor`` 负责，这里只挡住最贵的 live 缺料。
+    """
+    if str(values.get("MAIL_MODE") or "").strip() != "live":
+        return []
+    errors: list[str] = []
+
+    outbound = str(values.get("MAIL_PROVIDER") or "smtp").strip()
+    if outbound == "smtp":
+        missing = [
+            name
+            for key, name in (("SMTP_HOST", "SMTP 主机"), ("SMTP_PASSWORD", "SMTP 密码"))
+            if not str(values.get(key) or "").strip()
+        ]
+        if missing:
+            errors.append(f"邮件模式为 live 且出站走 SMTP，但缺少：{'、'.join(missing)}")
+    elif outbound == "resend":
+        missing = [
+            name
+            for key, name in (
+                ("RESEND_API_KEY", "Resend API Key"),
+                ("RESEND_FROM", "Resend 发件地址"),
+            )
+            if not str(values.get(key) or "").strip()
+        ]
+        if missing:
+            errors.append(f"邮件模式为 live 且出站走 Resend，但缺少：{'、'.join(missing)}")
+
+    inbound = str(values.get("MAIL_INBOUND_PROVIDER") or "imap").strip()
+    if inbound == "imap":
+        missing = [
+            name
+            for key, name in (("IMAP_HOST", "IMAP 主机"), ("IMAP_PASSWORD", "IMAP 密码"))
+            if not str(values.get(key) or "").strip()
+        ]
+        if missing:
+            errors.append(f"邮件模式为 live 且入站走 IMAP，但缺少：{'、'.join(missing)}")
+    elif inbound == "resend":
+        if not str(values.get("RESEND_WEBHOOK_SECRET") or "").strip():
+            errors.append("邮件模式为 live 且入站走 Resend，但缺少：Resend Webhook 签名密钥")
+    return errors
 
 
 def collect(
@@ -309,6 +364,14 @@ def collect(
             if not ack or not _as_bool(ack[-1]):
                 missing_ack.append(item.label)
         updates[item.key] = value
+    if section_name in ("email", "conn"):
+        # 合并「本次提交值」与「磁盘现值」得到最终态，再做组合校验：
+        # 用户可能只改了一个通道却没动依赖，仍要按最终态判断是否可发出。
+        final = {
+            item.key: updates.get(item.key, current_text(item, settings))
+            for item in EMAIL_FIELDS
+        }
+        errors.extend(_email_combination_errors(final))
     return updates, errors, missing_ack
 
 

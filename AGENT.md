@@ -147,11 +147,10 @@ ruff check .
 | `docs/guide/快速开始_非技术版.md` | HR/主管从登录到试跑 |
 | `docs/guide/HR日常使用手册.md` | 按任务组织的 HR 操作 |
 | `docs/guide/部门主管使用手册.md` | 一句话回复、绑定、渠道差异 |
-| `docs/guide/IT管理员配置手册.md` | IT 专属清单：准备、生效、审计、备份与故障转交 |
+| `docs/guide/IT管理员配置手册.md` | 配置台逐页说明与验收 |
 | `docs/guide/纯邮件模式教程.md` | 无 IM 公司的完整闭环 |
 | `docs/guide/常见问题.md` | 按现象排查 |
-| `docs/ops/交给IT的部署说明.md` | 给 IT 的一页生产部署交接说明 |
-| `docs/archive/deployment.md` | 旧部署手册（已归档，不发布） |
+| `docs/ops/deployment.md` | Linux / Docker、TLS、上线 |
 | `docs/ops/PostgreSQL运维.md` | 建库、迁移、连接、常见错误 |
 | `docs/ops/备份与恢复.md` | 数据库 / 配置 / 文件 / 演练 |
 | `docs/ops/故障排查.md` | 按链路定位 |

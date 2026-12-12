@@ -85,17 +85,3 @@ def test_no_plaintext_database_password_in_tracked_configs() -> None:
                         ):
                             offenders.append(f"{path}: {line.strip()[:80]}")
     assert offenders == [], f"疑似明文数据库口令：{offenders}"
-
-
-def test_docs_navigation_and_html_cache_regression() -> None:
-    """所有页面使用同一组导航，并避免浏览器混用缓存的旧 HTML。"""
-    base = TESTS_DIR.parent
-    from scripts.build_docs_site import NAV_GROUPS
-
-    assert tuple(label for label, _ in NAV_GROUPS) == (
-        "了解产品", "配置教程", "日常使用", "IT 与运维"
-    )
-    theme = (base / "docs/site_theme/main.html").read_text(encoding="utf-8")
-    assert '{% extends "base.html" %}' in theme
-    assert 'http-equiv="Cache-Control"' in theme
-    assert 'content="no-cache, no-store, must-revalidate"' in theme

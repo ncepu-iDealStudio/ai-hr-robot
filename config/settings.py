@@ -13,7 +13,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 import yaml
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.logging import get_logger
@@ -61,6 +61,33 @@ def _provider_priority(item: dict[str, object], index: int) -> float:
     except (TypeError, ValueError):
         return float(index + 1)
     return value if value > 0 else float(index + 1)
+
+
+def _is_internal_endpoint(url: str) -> bool:
+    """判断 api_base 是否指向本机/内网——local 模式只允许这类端点。
+
+    判定规则（够用即可，不做严格 RFC 1918 解析）：
+    - 主机名是 ``localhost`` / ``127.0.0.1`` / ``0.0.0.0`` / ``::1``；
+    - IP 以 ``10.`` / ``192.168.`` / ``172.16~31.`` 开头（RFC 1918 私网）；
+    - 域名含 ``localhost`` / ``internal`` / ``intranet`` / ``local`` / ``cluster`` 后缀。
+    """
+    from urllib.parse import urlparse
+
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return False
+    if not host:
+        return False
+    if host in {"localhost", "127.0.0.1", "0.0.0.0", "::1"}:
+        return True
+    if host.startswith(("10.", "192.168.", "172.16.", "172.17.", "172.18.",
+                        "172.19.", "172.20.", "172.21.", "172.22.", "172.23.",
+                        "172.24.", "172.25.", "172.26.", "172.27.", "172.28.",
+                        "172.29.", "172.30.", "172.31.")):
+        return True
+    return any(tag in host for tag in
+               ("localhost", "internal", "intranet", "local", "cluster"))
 
 
 class Settings(BaseSettings):
@@ -372,6 +399,43 @@ class Settings(BaseSettings):
     def llm_fallback_model_list(self) -> list[str]:
         """``LLM_FALLBACK_MODELS`` 逗号分隔的降级候选模型列表（已去空、去重）。"""
         return [m.strip() for m in self.llm_fallback_models.split(",") if m.strip()]
+
+    @model_validator(mode="after")
+    def _warn_local_mode_with_external_base(self) -> "Settings":
+        """LLM_MODE=local 时脱敏被跳过；若供应商 api_base 指向外部地址，PII 会直泄。
+
+        local 模式的契约是「数据不出机器」，所以 api_base 应指向本机/内网。
+        误配成 local 却指向外部端点时，脱敏开关关着、数据却外发——最危险的
+        静默泄漏。这里只记 warning 不抛异常（项目风格：配置写坏不崩进程），
+        但 error 级日志会在监控里显眼，迫使运维改回 live 或换内网端点。
+        """
+        if self.llm_mode != "local":
+            return self
+        for provider in self.llm_provider_chain:
+            base = (provider.get("api_base") or "").strip()
+            if not base or _is_internal_endpoint(base):
+                continue
+            logger.error(
+                "config.local_mode_with_external_base",
+                extra={
+                    "provider": provider.get("name", ""),
+                    "api_base": base,
+                    "note": "LLM_MODE=local 跳过脱敏，但 api_base 指向外部地址；"
+                    "PII 将未脱敏直发外部模型。请改 LLM_MODE=live 或换内网端点",
+                },
+            )
+        # 单供应商模式（LLM_MODEL + OPENAI_BASE_URL）同样校验
+        single_base = (self.openai_base_url or "").strip()
+        if single_base and not _is_internal_endpoint(single_base) and self.openai_api_key:
+            logger.error(
+                "config.local_mode_with_external_base",
+                extra={
+                    "provider": self.llm_model,
+                    "api_base": single_base,
+                    "note": "LLM_MODE=local + OPENAI_BASE_URL 指向外部；PII 未脱敏直发",
+                },
+            )
+        return self
 
     @property
     def feishu_group_push(self) -> bool:
