@@ -11,7 +11,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Mapping
+from typing import Any, Mapping, NoReturn
 
 #: 模型模式。显示文案与校验都从这里取，避免页面和接口各写一份。
 MODE_LABELS: dict[str, str] = {
@@ -235,6 +235,18 @@ def current_text(item: Field, settings: Any) -> str:
     return str(raw or "").strip()
 
 
+def _reject(item: Field, message: str, *, cause: BaseException | None = None) -> NoReturn:
+    """字段报错的统一出口：``label + 具体原因`` 集中在这里，各分支只描述原因。
+
+    保留 ``cause`` 是为了不丢掉 ``int()/float()`` 解析失败时的异常链；不传时与
+    原先的裸 ``raise`` 行为一致（不挂 ``from``）。
+    """
+    error = FieldError(f"{item.label} {message}")
+    if cause is not None:
+        raise error from cause
+    raise error
+
+
 def coerce(item: Field, raw: object) -> str:
     """把提交值转成要写进 ``.env`` 的字符串；不合法抛 :class:`FieldError`。"""
     text = str(raw or "").replace("\u3000", " ").strip()
@@ -243,22 +255,20 @@ def coerce(item: Field, raw: object) -> str:
     if item.kind == "enum":
         if text not in item.choices:
             note = f"（{item.choice_note}）" if item.choice_note else ""
-            raise FieldError(
-                f"{item.label} 只能是 {' / '.join(item.choices)}{note}，收到「{text}」"
-            )
+            _reject(item, f"只能是 {' / '.join(item.choices)}{note}，收到「{text}」")
         return text
     if item.kind in ("int", "float"):
         if not text:
-            raise FieldError(f"{item.label} 不能为空")
+            _reject(item, "不能为空")
         try:
             value = int(text) if item.kind == "int" else float(text)
         except ValueError as exc:
             hint = "整数" if item.kind == "int" else "数字"
-            raise FieldError(f"{item.label} 得填{hint}，现在是「{text}」") from exc
+            _reject(item, f"得填{hint}，现在是「{text}」", cause=exc)
         if item.minimum is not None and value < item.minimum:
-            raise FieldError(f"{item.label} 不能小于 {_num(item.minimum)}")
+            _reject(item, f"不能小于 {_num(item.minimum)}")
         if item.maximum is not None and value > item.maximum:
-            raise FieldError(f"{item.label} 不能大于 {_num(item.maximum)}")
+            _reject(item, f"不能大于 {_num(item.maximum)}")
         return str(value)
     return text
 
