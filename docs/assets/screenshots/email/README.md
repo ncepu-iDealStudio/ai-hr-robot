@@ -11,7 +11,7 @@
 
 ```html
 <figure class="hr-figure">
-  <img src="../../assets/screenshots/email/01-supervisor-mail.png" alt="主管收到的待反馈邮件" loading="lazy">
+  <img src="../assets/screenshots/email/01-supervisor-pending.png" alt="主管收到的待反馈邮件" loading="lazy">
   <figcaption>一句话说明这张图在看什么。</figcaption>
 </figure>
 ```
@@ -22,16 +22,16 @@
 
 | # | 文件名 | 拍哪里 | 要拍到什么 | 谁有权限 |
 |---|---|---|---|---|
-| S1 | `01-supervisor-mail.png` | 主管邮箱 | 「XX部 待反馈 N 份简历」+ zip 附件（这封就是「回复一下」的入口） | 跑通链路后自截 |
+| S1 | `01-supervisor-pending.png` | 主管邮箱 | 「XX部 待反馈 N 份简历」+ zip 附件（这封就是「回复一下」的入口） | 跑通链路后自截 |
 | S2 | `02-enable-imap.png` | 邮箱网页版设置 | IMAP/SMTP 服务已开启 | 邮箱管理员 |
 | S3 | `03-auth-code.png` | 邮箱设置 → 生成授权码 | 验证后给出的授权码 + 复制按钮 | 邮箱管理员 |
 | S4 | `04-admin-mail-page.png` | 配置台 → 邮箱 | SMTP/IMAP 填好、HR 邮箱与域名已填、Resend 区空 | 部署者（可自行截） |
 | S5 | `05-supervisor-email-field.png` | 配置台 → 组织与主管 → 部门抽屉 | 主管姓名、邮箱（简历包抄送） | 部署者（可自行截） |
 | S6 | `06-poll-log.png` | 服务器日志 | `mail.live.polled`（含 count / last_uid） | 部署者 |
-| S7 | `07-pending-mail.png` | 主管邮箱 | 与 S1 同一张即可（S1 是示意，S7 是实测） | 同上 |
+| S7 | `01-supervisor-pending.png` | 主管邮箱 | 与 S1 是同一张图 | 同上 |
 | S8 | `08-reply-thread.png` | 主管邮箱 | 点「回复」写指令（标题带 Re:）+ HR 收到的待确认通知 | 同上 |
-| S9 | `09-hr-confirm.png` | HR 邮箱 + 候选人邮箱 | HR 回「确认」，候选人收到邀约邮件 | 同上 |
-| S10 | `10-candidate-reply.png` | 候选人邮箱 + 主管邮箱 | 候选人回「参加」，主管收到状态更新 | 同上 |
+| S9 | `09-hr-confirm-invite.png` | HR 邮箱 + 候选人邮箱 | HR 回「确认」，候选人收到邀约邮件 | 同上 |
+| S10 | `10-candidate-reply-updated.png` | 候选人邮箱 + 主管邮箱 | 候选人回「参加」，主管收到状态更新 | 同上 |
 
 ## 打码要求（重要）
 
@@ -41,10 +41,9 @@
 
 ## 现状
 
-| 状态 | 张数 | 说明 |
+| 状态 | 图位数 | 说明 |
 |---|---|---|
-| ✅ 可自行补 | 2 | S4、S5（配置台页面，本地起服务就能截） |
-| ⏳ 需邮箱管理员 | 2 | S2、S3（邮箱设置页） |
-| ⏳ 需跑通链路 | 6 | 其余靠一次真实闭环就能全部拍到 |
+| ✅ 已补 | 10 | S1–S10 全部入目录并替换进文档 |
+| — | — | S7 直接复用 S1 的 `01-supervisor-pending.png` |
 
-图还没补之前，占位框里的文字已经足够让读者照着走完。
+10 个图位均已补齐并替换进文档。

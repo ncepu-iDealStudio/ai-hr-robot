@@ -12,7 +12,7 @@
 
 ```html
 <figure class="hr-figure">
-  <img src="../../assets/screenshots/dingtalk/01-group-message.png" alt="群里的待反馈消息" loading="lazy">
+  <img src="../assets/screenshots/dingtalk/01-group-pending.png" alt="群里的待反馈消息" loading="lazy">
   <figcaption>一句话说明这张图在看什么。</figcaption>
 </figure>
 ```
@@ -23,18 +23,18 @@
 
 | # | 文件名 | 拍哪里 | 要拍到什么 | 谁有权限 |
 |---|---|---|---|---|
-| S1 | `01-group-message.png` | 钉钉正式群 | 机器人发的「XX部 待反馈 N 份简历」+ zip 附件 | 跑通链路后自截 |
+| S1 | `01-group-pending.png` | 钉钉正式群 | 机器人发的「XX部 待反馈 N 份简历」+ zip 附件 | 跑通链路后自截 |
 | S2 | `02-dev-console.png` | open-dev.dingtalk.com | 登录后首页，圈出左侧「应用开发」 | 企业管理员 |
 | S3 | `03-create-app.png` | 应用开发 → 企业内部应用 | 创建应用表单（名称/描述/图标） | 企业管理员 |
 | S4 | `04-robot-form.png` | 应用能力 → 机器人 | 机器人 5 项信息填好的样子 | 企业管理员 |
 | S5 | `05-stream-mode.png` | 机器人配置页 | 「消息接收模式」：Stream 选中、HTTP 灰色 | 企业管理员 |
 | S6 | `06-permissions.png` | 权限管理 | 三条权限显示「已开通」 | 企业管理员 |
 | S7 | `07-version-published.png` | 版本管理与发布 | 当前版本状态为「已发布」 | 企业管理员 |
-| S8 | `08-add-robot.png` | 钉钉客户端 → 群设置 → 机器人 | 添加列表里能看到建好的应用 | 群主 |
+| S8 | `08-add-robot.png`（待补） | 钉钉客户端 → 群设置 → 机器人 | 添加列表里能看到建好的应用 | 群主 |
 | S9 | `09-credentials.png` | 基础信息 → 凭证与基础信息 | Client ID / Client Secret（Secret 点开显示） | 企业管理员 |
 | S10 | `10-probe-output.png` | 服务器终端 | `python scripts/dingtalk_probe.py` 的输出，框出「群 ID」「员工工号」 | 部署者 |
-| S11 | `11-admin-im.png` | 配置台 → 即时消息 | 钉钉区块填好、飞书区块全空 | 部署者（可自行截） |
-| S12 | `12-pending-message.png` | 钉钉正式群 | 与 S1 同一张即可（S1 是示意，S12 是实测） | 同上 |
+| S11 | `11-admin-im-page.png` | 配置台 → 即时消息 | 钉钉区块填好、飞书区块全空 | 部署者（可自行截） |
+| S12 | `01-group-pending.png` | 钉钉正式群 | 与 S1 是同一张图 | 同上 |
 | S13 | `13-supervisor-reply.png` | 钉钉正式群 | 主管 @机器人 说「录用张三…」，机器人回「已记录」 | 同上 |
 | S14 | `14-hr-confirm.png` | 钉钉正式群 | HR 说「确认」→ 机器人回「已发送」 | 同上 |
 | S15 | `15-candidate-reply.png` | 候选人邮箱 + 钉钉群 | 邀约邮件正文，以及群里「张三 已确认参加」 | 同上 |
@@ -50,10 +50,9 @@
 
 ## 现状
 
-| 状态 | 张数 | 说明 |
+| 状态 | 图位数 | 说明 |
 |---|---|---|
-| ✅ 可自行补 | 3 | S10、S11、S12（跑通链路后就有了） |
-| ⏳ 需钉钉管理员 | 6 | S2–S9 需要能进开发者后台的账号 |
-| ⏳ 需跑通链路 | 4 | S1、S13、S14、S15 |
+| ✅ 已补 | 14 | S1–S7、S9–S15 已入目录并替换进文档 |
+| ⏳ 待补 | 1 | S8（群添加机器人）文档中仍是占位框，需群主截一张 `08-add-robot.png` |
 
-图还没补之前，占位框里的文字已经足够让读者照着走完——这不是缺陷，是刻意的设计。
+S8 补上之前，文档里该处仍是占位框，框内文字已写明要拍到的画面，读者照着也能走完。
